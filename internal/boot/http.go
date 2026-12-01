@@ -141,6 +141,7 @@ func buildWebHandler(
 		ResourceMetadata: resourceMetadata(cfg, mcp, resource),
 		RobotsCfg:        &struct{ RobotsTxt string }{RobotsTxt: cfg.HTTP.RobotsTxt},
 		Chains:           surfaceChains(cfg, kernel, slogger, reporter, errTmpl, bundle, defaultLoc, required, crossOrigin),
+		NotFound:         http.HandlerFunc(deps.NotFound),
 	})
 }
 
