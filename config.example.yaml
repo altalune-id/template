@@ -30,6 +30,10 @@ blog:
   # env: ALT_BLOG_PUBLIC_READS
   publicReads: ""
 
+brand:
+  # env: ALT_BRAND_MARKETING_URL
+  marketingURL: ""
+
 compliance:
   # env: ALT_COMPLIANCE_PRIVACY_URL
   privacyURL: ""

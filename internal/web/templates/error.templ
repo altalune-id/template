@@ -6,15 +6,23 @@ import (
 )
 
 type ErrorView struct {
-	Status    int
-	Title     string
-	Message   string
-	RequestID string
-	Code string
+	Status     int
+	Title      string
+	Message    string
+	RequestID  string
+	Code       string
+	BackLabel  string
+	BackHref   string
+	AboutLabel string
+	AboutHref  string
+	NotFound   bool
 }
 
 templ ErrorPage(d web.LayoutData, v ErrorView) {
 	<section class="mx-auto max-w-md text-center py-12">
+		if v.NotFound {
+			<img src={ d.Static("apple-touch-icon.png") } alt="" width="48" height="48" class="mx-auto mb-4 h-12 w-12 rounded-xl"/>
+		}
 		<p class="text-sm uppercase tracking-widest text-muted-foreground">
 			if v.Status > 0 {
 				{ d.Tr("error.label") + " " + strconv.Itoa(v.Status) }
@@ -26,7 +34,17 @@ templ ErrorPage(d web.LayoutData, v ErrorView) {
 		if v.Message != "" {
 			<p class="mt-2 text-muted-foreground">{ v.Message }</p>
 		}
-		<a href={ templ.SafeURL(d.Href("/")) } class="mt-6 inline-block text-primary hover:underline">{ d.Tr("error.return_home") }</a>
+		<div class="mt-6 flex flex-col items-center gap-3">
+			if v.BackHref != "" {
+				<a href={ templ.SafeURL(v.BackHref) } class="inline-flex h-10 items-center rounded-md bg-primary px-4 text-sm font-semibold text-primary-foreground shadow-sm hover:bg-primary/90">{ v.BackLabel }</a>
+			}
+			if !v.NotFound {
+				<a href={ templ.SafeURL(d.Href("/")) } class="inline-block text-primary hover:underline">{ d.Tr("error.return_home") }</a>
+			}
+			if v.AboutHref != "" {
+				<a href={ templ.SafeURL(v.AboutHref) } class="text-sm text-primary hover:underline">{ v.AboutLabel }</a>
+			}
+		</div>
 		if v.Code != "" || v.RequestID != "" {
 			<p class="mt-6 space-x-3 text-xs text-muted-foreground">
 				if v.Code != "" {

@@ -53,6 +53,12 @@ type Config struct {
 	Security      SecurityConfig      `yaml:"security"      mapstructure:"security"`
 	Blog          BlogConfig          `yaml:"blog"          mapstructure:"blog"`
 	DataPlane     DataPlaneConfig     `yaml:"dataplane"     mapstructure:"dataplane"`
+	Brand         BrandConfig         `yaml:"brand"         mapstructure:"brand"`
+}
+
+// BrandConfig carries the product's public presence outside the console.
+type BrandConfig struct {
+	MarketingURL string `yaml:"marketingURL" mapstructure:"marketingURL" awareness:"-" validate:"omitempty,http_url"`
 }
 
 // BlogConfig gates the blog data plane's uncredentialed reads.
