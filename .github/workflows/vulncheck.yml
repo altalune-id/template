@@ -20,4 +20,3 @@ jobs:
           go-version-file: go.mod
       - name: Run govulncheck
         run: go run golang.org/x/vuln/cmd/govulncheck@latest ./...
-

@@ -273,4 +273,3 @@ jobs:
           go-version-file: go.mod
       - name: Boot + assert the MCP surface
         run: bash scripts/verify-mcp-smoke.sh
-
